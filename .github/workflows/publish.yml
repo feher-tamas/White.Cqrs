@@ -1,6 +1,4 @@
 
-### 3. `.github/workflows/publish.yml`
-```yaml
 name: Build & Publish NuGet
 
 on:
