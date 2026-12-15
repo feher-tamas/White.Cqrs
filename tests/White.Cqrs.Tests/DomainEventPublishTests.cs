@@ -56,8 +56,8 @@ public class DomainEventPublishTests
 
     public sealed record TestEvent : IDomainEvent
     {
-        public Guid EventId => Guid.NewGuid();
-        public DateTime OccurredOnUtc => DateTime.UtcNow;
+        public Guid EventId { get; } = Guid.NewGuid();
+        public DateTimeOffset OccurredOnUtc { get; } = DateTimeOffset.UtcNow;
     }
 
     public class Handler1(List<string> executionOrder) : IDomainEventHandler<TestEvent>

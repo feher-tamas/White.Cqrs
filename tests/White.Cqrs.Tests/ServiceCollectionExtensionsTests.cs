@@ -73,8 +73,8 @@ public class ServiceCollectionExtensionsTests
 
     public record ScannedEvent : IDomainEvent
     {
-        public Guid EventId => Guid.NewGuid();
-        public DateTime OccurredOnUtc => DateTime.UtcNow;
+        public Guid EventId { get; } = Guid.NewGuid();
+        public DateTimeOffset OccurredOnUtc { get; } = DateTimeOffset.UtcNow;
     }
     public class ScannedEventHandler : IDomainEventHandler<ScannedEvent>
     {

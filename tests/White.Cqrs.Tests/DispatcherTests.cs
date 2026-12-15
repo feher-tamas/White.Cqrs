@@ -117,7 +117,7 @@ public class DispatcherTests
         using var cts = new CancellationTokenSource();
         cts.Cancel();
 
-        await Assert.ThrowsAsync<TaskCanceledException>(() => dispatcher.SendAsync(new TestCommandCt(), cts.Token));
+        await Assert.ThrowsAsync<OperationCanceledException>(() => dispatcher.SendAsync(new TestCommandCt(), cts.Token));
     }
 
     // Test classes
