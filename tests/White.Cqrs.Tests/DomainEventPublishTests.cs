@@ -54,7 +54,7 @@ public class DomainEventPublishTests
         await Assert.ThrowsAsync<OperationCanceledException>(() => dispatcher.PublishAsync(new TestEvent(), cts.Token));
     }
 
-    public record TestEvent : IDomainEvent;
+    public sealed record TestEvent : DomainEvent;
 
     public class Handler1(List<string> executionOrder) : IDomainEventHandler<TestEvent>
     {
